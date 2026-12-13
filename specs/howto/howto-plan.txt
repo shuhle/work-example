@@ -1,0 +1,15 @@
+Planning rules
+
+- Never resolve ambiguity silently. If the ticket, decisions or contract don't answer something, add it under "Open questions" with a proposed default. If it blocks the plan, stop and ask.
+- Stay in scope. Plan only what the ticket asks for.
+- Do not change architecture, module boundaries, APIs, domain model or DB schema implicitly. If the ticket needs one of these changes, list it under "Design changes" with the reason.
+- No new dependencies without asking.
+
+Plan format (`specs/plans/<ticket-id>.txt`, keep it under ~1 page)
+
+1. Summary: 2–3 sentences
+2. Open questions: each with a proposed default
+3. Design changes: API / schema / module changes, or "none"
+4. Changes: files to add or modify, grouped by module
+5. Tests: one line per acceptance criterion → the integration test that proves it; unit tests only for non-trivial domain logic
+6. Steps: ordered, each small enough to pass a build and verify cycle on its own

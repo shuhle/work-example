@@ -1,0 +1,16 @@
+What's worth designing upfront?
+
+- Module or package boundaries. 
+- Decide which modules may call which. This is the decision that is hardest to fix later.
+- The core domain and data model. Key entities, relationships, aggregates, invariants and IDs. Leave feature-specific details to individual tickets.
+- API conventions and known external contracts. Request and response shapes, status codes, error format and pagination. Define feature-specific endpoints per ticket.
+- Cross-cutting patterns. Exception handling, transaction boundaries, validation, security, mapping between DTOs and entities, logging. Use separate files for working skeletons to document these patterns in specs/architecture/.
+- Integration points. External systems, messaging, scheduled jobs.
+
+What not to design upfront?
+
+- A full list of every controller, service and method. It looks thorough, but it goes stale by about the third ticket, and the agent ends up following an outdated list instead of the spec. Class-level decisions are better made in each ticket's plan step, inside the boundaries you've already set.
+
+What else to put in specs/architecture/architecture.txt?
+
+- Open questions
